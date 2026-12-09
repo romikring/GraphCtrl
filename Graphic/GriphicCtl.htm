@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Тест ActiveX</title>
+</head>
+<body>
+    <h1>Тест элемента управления</h1>
+
+    <object id="myCtrl" classid="CLSID:319CF6E5-3102-4619-9141-5EA59E63BB15" width="600" height="400"></object>
+
+    <div id="errorBox" style="color: red; margin-top: 10px;"></div>
+
+    <script language="javascript" event="OnGraphError(desc)" for="myCtrl">
+        document.getElementById("errorBox").innerText = "Ошибка: " + desc;
+        window.addEventListener("mousedown", function () {
+            document.getElementById("errorBox").innerText = "";
+        }, true);
+    </script>
+</body>
+</html>

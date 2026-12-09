@@ -1,0 +1,60 @@
+// Graphic.idl : IDL source for Graphic
+//
+
+// This file will be processed by the MIDL tool to
+// produce the type library (Graphic.tlb) and marshalling code.
+
+#include "olectl.h"
+import "oaidl.idl";
+import "ocidl.idl";
+
+[
+	object,
+	uuid(a18e21b0-b26e-487c-a27e-7f29bde5c180),
+	dual,
+	nonextensible,
+	pointer_default(unique)
+]
+interface IGriphicCtl : IDispatch
+{
+	[propput, bindable, requestedit, id(DISPID_BACKCOLOR)]
+	HRESULT BackColor([in]OLE_COLOR clr);
+	[propget, bindable, requestedit, id(DISPID_BACKCOLOR)]
+	HRESULT BackColor([out,retval]OLE_COLOR* pclr);
+	[propput, bindable, requestedit, id(DISPID_FORECOLOR)]
+	HRESULT ForeColor([in]OLE_COLOR clr);
+	[propget, bindable, requestedit, id(DISPID_FORECOLOR)]
+	HRESULT ForeColor([out,retval]OLE_COLOR* pclr);
+	[propget, id(1)] HRESULT A([out, retval] double* pVal);
+	[propput, id(1)] HRESULT A([in] double newVal);
+	[propget, id(2)] HRESULT B([out, retval] double* pVal);
+	[propput, id(2)] HRESULT B([in] double newVal);
+};
+
+[
+	uuid(4aeb3795-cb3e-4eef-a09f-8c28d65258f0),
+	version(1.0),
+]
+library GraphicLib
+{
+	importlib("stdole2.tlb");
+	[
+		uuid(151d8360-7450-4cd0-994c-2afac565b3d9)
+	]
+	dispinterface _IGriphicCtlEvents
+	{
+		properties:
+		methods:
+			[id(20)] void OnGraphError([in] BSTR Description);
+	};
+	[
+		uuid(319cf6e5-3102-4619-9141-5ea59e63bb15),
+		control
+	]
+	coclass GriphicCtl
+	{
+		[default] interface IGriphicCtl;
+		[default, source] dispinterface _IGriphicCtlEvents;
+	};
+};
+

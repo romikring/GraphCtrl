@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Graphic/Graphic.vcxproj" />
+  <Project Path="GraphicPS/GraphicPS.vcxproj">
+    <BuildDependency Project="Graphic/Graphic.vcxproj" />
+    <Build Project="false" />
+  </Project>
+</Solution>

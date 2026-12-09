@@ -1,0 +1,32 @@
+HKCR
+{
+	Graphic.GraphicCtl.1 = s 'GriphicCtl class'
+	{
+		CLSID = s '{319cf6e5-3102-4619-9141-5ea59e63bb15}'
+	}
+	Graphic.GraphicCtl = s 'GriphicCtl class'
+	{		
+		CurVer = s 'Graphic.GraphicCtl.1'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {319cf6e5-3102-4619-9141-5ea59e63bb15} = s 'GriphicCtl class'
+		{
+			ProgID = s 'Graphic.GraphicCtl.1'
+			VersionIndependentProgID = s 'Graphic.GraphicCtl'
+			ForceRemove Programmable
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Apartment'
+			}
+			ForceRemove Control
+			ForceRemove 'ToolboxBitmap32' = s '%MODULE%, 106'
+			MiscStatus = s '0'
+			{
+			    '1' = s '%OLEMISC%'
+			}
+			TypeLib = s '{4aeb3795-cb3e-4eef-a09f-8c28d65258f0}'
+			Version = s '1.0'
+		}
+	}
+}
